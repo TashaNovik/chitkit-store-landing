@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChitKit Store — Магазин подписок, книг и подарков</title>
+    <meta name="description" content="ChitKit Store — официальный магазин. Подписки на интерактивные книги, физические издания, мерч и подарочные сертификаты для юных читателей.">
+    <meta name="keywords" content="ChitKit Store, купить подписку, детские книги, мерч ChitKit, подарочный сертификат, интерактивные книги, магазин детских книг">
+    <meta name="author" content="ChitKit">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://chitkit.store/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ChitKit Store — Магазин подписок, книг и подарков">
+    <meta property="og:description" content="Подписки на интерактивные книги, физические издания, мерч и подарочные сертификаты. Подарите ребёнку любовь к чтению!">
+    <meta property="og:url" content="https://chitkit.store/">
+    <meta property="og:site_name" content="ChitKit Store">
+    <meta property="og:locale" content="ru_RU">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ChitKit Store — Магазин подписок, книг и подарков">
+    <meta name="twitter:description" content="Подписки, книги, мерч и подарочные сертификаты от ChitKit. Подарите ребёнку любовь к чтению!">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "ChitKit Store",
+        "description": "Официальный магазин ChitKit. Подписки на интерактивные книги, физические издания, мерч и подарочные сертификаты.",
+        "url": "https://chitkit.store/",
+        "brand": {
+            "@type": "Brand",
+            "name": "ChitKit"
+        },
+        "contactPoint": [
+            {
+                "@type": "ContactPoint",
+                "email": "orders@chitkit.store",
+                "contactType": "customer service",
+                "description": "Заказы, статус доставки, чеки и подтверждения"
+            },
+            {
+                "@type": "ContactPoint",
+                "email": "sales@chitkit.store",
+                "contactType": "sales",
+                "description": "Оптовые закупки и акции"
+            }
+        ],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Каталог ChitKit Store",
+            "itemListElement": [
+                {
+                    "@type": "OfferCatalog",
+                    "name": "Подписки"
+                },
+                {
+                    "@type": "OfferCatalog",
+                    "name": "Физические книги"
+                },
+                {
+                    "@type": "OfferCatalog",
+                    "name": "Мерч"
+                },
+                {
+                    "@type": "OfferCatalog",
+                    "name": "Подарочные сертификаты"
+                }
+            ]
+        }
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --emerald: #00b894;
+            --emerald-dark: #00a381;
+            --emerald-light: #55efc4;
+            --coral: #ff6b6b;
+            --coral-dark: #ee5a5a;
+            --gold: #fdcb6e;
+            --gold-dark: #f0b740;
+            --sky: #74b9ff;
+            --lavender: #a29bfe;
+            --cream: #f9fef9;
+            --text: #2d3436;
+            --text-light: #555;
+            --text-muted: #999;
+            --white: #fff;
+            --shadow: 0 4px 16px rgba(0,184,148,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,184,148,0.15);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,184,148,0.08);
+            padding: 0 20px;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--emerald);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span { color: var(--coral); }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--emerald); }
+
+        .nav-cta {
+            background: var(--emerald);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            transition: background 0.2s, transform 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--emerald-dark) !important;
+            transform: translateY(-1px);
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: var(--text);
+            margin: 5px 0;
+            border-radius: 2px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 50%, var(--sky) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🛒 🎁 📦 📚 🧸 🎨 ✨ 🛍️';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            font-size: 2rem;
+            opacity: 0.12;
+            letter-spacing: 40px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin: 0 0 16px;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 620px;
+            margin: 0 auto 36px;
+            opacity: 0.95;
+            position: relative;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--emerald);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: var(--white);
+        }
+
+        .btn-emerald:hover { background: var(--emerald-dark); }
+
+        .btn-coral {
+            background: var(--coral);
+            color: var(--white);
+        }
+
+        .btn-coral:hover { background: var(--coral-dark); }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--text);
+        }
+
+        .btn-gold:hover { background: var(--gold-dark); }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-alt { background: var(--white); }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text);
+            margin: 0 0 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        /* ===== КАТЕГОРИИ ===== */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .category-card:hover { transform: translateY(-6px); }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .category-card h3 {
+            font-size: 1.15rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .category-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .category-tag {
+            display: inline-block;
+            margin-top: 12px;
+            background: var(--emerald-light);
+            color: var(--emerald-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* ===== ПОДПИСКИ ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .pricing-card:hover { transform: translateY(-4px); }
+
+        .pricing-card.featured {
+            border: 3px solid var(--emerald);
+            transform: scale(1.04);
+        }
+
+        .pricing-card.featured:hover { transform: scale(1.06); }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--coral);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 20px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.3rem;
+            margin: 0 0 8px;
+            color: var(--text);
+        }
+
+        .pricing-price {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: var(--emerald);
+            margin: 16px 0 4px;
+        }
+
+        .pricing-period {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .pricing-features li:last-child { border-bottom: none; }
+
+        /* ===== ТОВАРЫ ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover { transform: translateY(-4px); }
+
+        .product-image {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
+        .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #55efc4, #00cec9); }
+        .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #fab1a0, #fd79a8); }
+        .product-card:nth-child(5) .product-image { background: linear-gradient(135deg, #74b9ff, #0984e3); }
+        .product-card:nth-child(6) .product-image { background: linear-gradient(135deg, #ff7675, #d63031); }
+        .product-card:nth-child(7) .product-image { background: linear-gradient(135deg, #dfe6e9, #b2bec3); }
+        .product-card:nth-child(8) .product-image { background: linear-gradient(135deg, #55efc4, #fdcb6e); }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-info h4 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+
+        .product-info .product-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0 0 10px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--emerald);
+        }
+
+        .product-btn {
+            background: var(--emerald);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            padding: 6px 16px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .product-btn:hover { background: var(--emerald-dark); }
+
+        /* ===== ПОДАРОЧНЫЕ СЕРТИФИКАТЫ ===== */
+        .gift-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .gift-visual {
+            background: linear-gradient(135deg, var(--gold) 0%, #f9ca24 50%, var(--coral) 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            text-align: center;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gift-mockup {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            max-width: 280px;
+            width: 100%;
+        }
+
+        .gift-mockup-icon {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .gift-mockup-title {
+            font-weight: 900;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .gift-mockup-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .gift-mockup-amounts {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gift-amount {
+            background: var(--cream);
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        .gift-amount.active {
+            border-color: var(--emerald);
+            background: #e8faf5;
+            color: var(--emerald-dark);
+        }
+
+        .gift-text h3 {
+            font-size: 1.4rem;
+            color: var(--emerald);
+            margin: 0 0 12px;
+        }
+
+        .gift-text p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .gift-perks {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 24px;
+        }
+
+        .gift-perks li {
+            padding: 8px 0;
+            font-size: 1rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gift-perks li::before {
+            content: '🎁';
+            flex-shrink: 0;
+        }
+
+        /* ===== ПРЕИМУЩЕСТВА ===== */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .advantage-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: var(--white);
+            padding: 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .advantage-card:hover { transform: translateY(-3px); }
+
+        .advantage-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cream);
+            border-radius: 14px;
+        }
+
+        .advantage-card h3 {
+            font-size: 1.05rem;
+            margin: 0 0 4px;
+            color: var(--text);
+        }
+
+        .advantage-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* ===== БАННЕР МЕРЧ ===== */
+        .merch-banner {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--coral) 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            color: var(--white);
+        }
+
+        .merch-banner-text {
+            flex: 1;
+        }
+
+        .merch-banner h2 {
+            font-size: 1.8rem;
+            margin: 0 0 12px;
+        }
+
+        .merch-banner p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin: 0 0 24px;
+        }
+
+        .merch-items {
+            display: flex;
+            gap: 16px;
+            flex-shrink: 0;
+        }
+
+        .merch-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 16px;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            text-align: center;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--sky) 100%);
+            color: var(--white);
+            padding: 80px 20px;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin: 0 0 12px;
+        }
+
+        .cta p {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            max-width: 520px;
+            margin: 0 auto 32px;
+        }
+
+        /* ===== ДОСТАВКА ===== */
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .delivery-card {
+            text-align: center;
+            padding: 24px 16px;
+        }
+
+        .delivery-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .delivery-card h3 {
+            font-size: 1rem;
+            margin: 0 0 6px;
+        }
+
+        .delivery-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .support-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .support-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .support-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .support-card h3 {
+            font-size: 1.2rem;
+            margin: 0 0 8px;
+            color: var(--emerald);
+        }
+
+        .support-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0 0 16px;
+        }
+
+        .support-card a {
+            color: var(--emerald);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .support-card a:hover { text-decoration: underline; }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text);
+            padding: 0;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.4rem;
+            color: var(--emerald);
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.open .faq-question::after { content: '−'; }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+            padding-top: 12px;
+        }
+
+        /* ===== ФУТЕР ===== */
+        footer {
+            background: var(--text);
+            color: #ccc;
+            padding: 48px 20px 24px;
+        }
+
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--emerald-light);
+            margin-bottom: 8px;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #aaa;
+        }
+
+        footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin: 0 0 12px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li { margin-bottom: 8px; }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--emerald-light); }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .footer-legal a {
+            color: #888;
+            text-decoration: none;
+            margin-left: 16px;
+        }
+
+        .footer-legal a:hover { color: var(--emerald-light); }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 900px) {
+            .categories { grid-template-columns: 1fr 1fr; }
+            .pricing-grid { grid-template-columns: 1fr 1fr; }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid .product-card:nth-child(n+5) { display: none; }
+            .advantages-grid { grid-template-columns: 1fr; }
+            .delivery-grid { grid-template-columns: 1fr 1fr; }
+            .merch-banner { flex-direction: column; text-align: center; }
+            .merch-items { justify-content: center; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .burger { display: block; }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                padding: 20px;
+                box-shadow: var(--shadow);
+                gap: 16px;
+            }
+
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+
+            .categories,
+            .pricing-grid,
+            .support-grid,
+            .delivery-grid { grid-template-columns: 1fr; }
+
+            .pricing-card.featured {
+                transform: none;
+                order: -1;
+            }
+
+            .gift-section { grid-template-columns: 1fr; }
+
+            .products-grid { grid-template-columns: 1fr 1fr; }
+
+            .merch-items { flex-wrap: wrap; }
+            .merch-item { width: 80px; height: 80px; font-size: 2rem; }
+
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">ChitKit<span>.store</span></a>
+            <button class="burger" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#subscriptions">Подписки</a></li>
+                <li><a href="#books">Книги</a></li>
+                <li><a href="#gifts">Подарки</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#" class="nav-cta">Корзина</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Магазин ChitKit 🛍️</h1>
+        <p>Подписки, книги, мерч и подарочные сертификаты. Всё, чтобы подарить ребёнку любовь к чтению!</p>
+        <div class="hero-buttons">
+            <a href="#catalog" class="btn btn-primary">Перейти в каталог</a>
+            <a href="#gifts" class="btn btn-outline">Подарочные сертификаты</a>
+        </div>
+    </section>
+
+    <!-- Категории -->
+    <section id="catalog" class="section">
+        <h2 class="section-title">Каталог</h2>
+        <p class="section-subtitle">Выберите категорию — найдите идеальный подарок или продлите подписку.</p>
+        <div class="categories">
+            <a href="#subscriptions" class="category-card">
+                <div class="category-icon">📱</div>
+                <h3>Подписки</h3>
+                <p>Доступ к 500+ интерактивным книгам на платформе ChitKit Kids.</p>
+                <span class="category-tag">от 299 ₽/мес</span>
+            </a>
+            <a href="#books" class="category-card">
+                <div class="category-icon">📚</div>
+                <h3>Физические книги</h3>
+                <p>Печатные издания с QR-кодами для интерактивного дополнения.</p>
+                <span class="category-tag">от 490 ₽</span>
+            </a>
+            <a href="#merch" class="category-card">
+                <div class="category-icon">🧸</div>
+                <h3>Мерч</h3>
+                <p>Футболки, рюкзаки, кружки и игрушки с героями ChitKit.</p>
+                <span class="category-tag">от 390 ₽</span>
+            </a>
+            <a href="#gifts" class="category-card">
+                <div class="category-icon">🎁</div>
+                <h3>Сертификаты</h3>
+                <p>Подарочные сертификаты на любую сумму — идеальный подарок.</p>
+                <span class="category-tag">от 500 ₽</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Подписки -->
+    <div class="section-alt">
+        <section id="subscriptions" class="section">
+            <h2 class="section-title">Подписки</h2>
+            <p class="section-subtitle">Полный доступ к интерактивной библиотеке ChitKit Kids.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Месячная</h3>
+                    <div class="pricing-price">299 ₽</div>
+                    <div class="pricing-period">в месяц</div>
+                    <ul class="pricing-features">
+                        <li>✅ 500+ интерактивных книг</li>
+                        <li>✅ До 4 профилей детей</li>
+                        <li>✅ Профессиональная озвучка</li>
+                        <li>✅ Офлайн-режим</li>
+                        <li>✅ Система достижений</li>
+                        <li>❌ Скидка</li>
+                    </ul>
+                    <a href="#" class="btn btn-emerald">Оформить</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Выгодно</div>
+                    <h3>Годовая</h3>
+                    <div class="pricing-price">2 490 ₽</div>
+                    <div class="pricing-period">в год (−30%)</div>
+                    <ul class="pricing-features">
+                        <li>✅ Всё из месячной</li>
+                        <li>✅ Скидка 30%</li>
+                        <li>✅ Ранний доступ к новинкам</li>
+                        <li>✅ Эксклюзивные награды</li>
+                        <li>✅ Заморозка подписки</li>
+                        <li>✅ Приоритетная поддержка</li>
+                    </ul>
+                    <a href="#" class="btn btn-coral">Оформить</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Семейная</h3>
+                    <div class="pricing-price">449 ₽</div>
+                    <div class="pricing-period">в месяц, до 6 детей</div>
+                    <ul class="pricing-features">
+                        <li>✅ Всё из месячной</li>
+                        <li>✅ До 6 профилей детей</li>
+                        <li>✅ Семейная статистика</li>
+                        <li>✅ Соревнования между детьми</li>
+                        <li>✅ Общая библиотека</li>
+                        <li>✅ Семейные достижения</li>
+                    </ul>
+                    <a href="#" class="btn btn-emerald">Оформить</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Физические книги -->
+    <section id="books" class="section">
+        <h2 class="section-title">Физические книги</h2>
+        <p class="section-subtitle">Печатные издания с QR-кодами — скан и книга оживает на экране!</p>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🐉</div>
+                <div class="product-info">
+                    <h4>Дракон и печенье</h4>
+                    <p class="product-desc">Сказка · Твёрдая обложка · 48 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">690 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🚀</div>
+                <div class="product-info">
+                    <h4>Космические друзья</h4>
+                    <p class="product-desc">Приключения · Твёрдая обложка · 64 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">790 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌊</div>
+                <div class="product-info">
+                    <h4>Тайны океана</h4>
+                    <p class="product-desc">Научпоп · Твёрдая обложка · 72 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">890 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🦊</div>
+                <div class="product-info">
+                    <h4>Лисёнок и звёзды</h4>
+                    <p class="product-desc">Сказка · Мягкая обложка · 32 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">490 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🏰</div>
+                <div class="product-info">
+                    <h4>Замок в облаках</h4>
+                    <p class="product-desc">Фэнтези · Твёрдая обложка · 56 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">750 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🔬</div>
+                <div class="product-info">
+                    <h4>Юный учёный</h4>
+                    <p class="product-desc">Научпоп · Твёрдая обложка · 80 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">990 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🐱</div>
+                <div class="product-info">
+                    <h4>Кот-путешественник</h4>
+                    <p class="product-desc">Приключения · Мягкая обложка · 40 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">550 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🌺</div>
+                <div class="product-info">
+                    <h4>Сад чудес</h4>
+                    <p class="product-desc">Сказка · Мягкая обложка · 36 стр.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">490 ₽</span>
+                        <button class="product-btn">В корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мерч баннер -->
+    <div class="section-alt">
+        <section id="merch" class="section">
+            <div class="merch-banner">
+                <div class="merch-banner-text">
+                    <h2>Мерч ChitKit 🎨</h2>
+                    <p>Футболки, рюкзаки, кружки и мягкие игрушки с любимыми героями. Носи свою любовь к чтению!</p>
+                    <a href="#" class="btn btn-primary">Смотреть коллекцию</a>
+                </div>
+                <div class="merch-items">
+                    <div class="merch-item">👕</div>
+                    <div class="merch-item">🎒</div>
+                    <div class="merch-item">☕</div>
+                    <div class="merch-item">🧸</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Подарочные сертификаты -->
+    <section id="gifts" class="section">
+        <h2 class="section-title">Подарочные сертификаты</h2>
+        <p class="section-subtitle">Не знаете, что подарить? Сертификат ChitKit — идеальный подарок для ребёнка!</p>
+        <div class="gift-section">
+            <div class="gift-visual">
+                <div class="gift-mockup">
+                    <div class="gift-mockup-icon">🎁</div>
+                    <div class="gift-mockup-title">Подарочный сертификат</div>
+                    <div class="gift-mockup-subtitle">ChitKit Store</div>
+                    <div class="gift-mockup-amounts">
+                        <div class="gift-amount">500 ₽</div>
+                        <div class="gift-amount active">1 000 ₽</div>
+                        <div class="gift-amount">2 000 ₽</div>
+                        <div class="gift-amount">5 000 ₽</div>
+                    </div>
+                </div>
+            </div>
+            <div class="gift-text">
+                <h3>Подарите любовь к чтению</h3>
+                <p>Электронный сертификат приходит на email мгновенно. Можно выбрать дату отправки и добавить персональное поздравление.</p>
+                <ul class="gift-perks">
+                    <li>Номиналы: 500, 1 000, 2 000 и 5 000 ₽</li>
+                    <li>Моментальная доставка на email</li>
+                    <li>Красивый дизайн для печати</li>
+                    <li>Действует 12 месяцев</li>
+                </ul>
+                <a href="#" class="btn btn-gold">Купить сертификат</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <div class="section-alt">
+        <section class="section">
+            <h2 class="section-title">Почему ChitKit Store?</h2>
+            <p class="section-subtitle">Покупайте с уверенностью — мы заботимся о каждом заказе.</p>
+            <div class="advantages-grid">
+                <div class="advantage-card">
+                    <div class="advantage-icon">🚚</div>
+                    <div>
+                        <h3>Быстрая доставка</h3>
+                        <p>По всей России от 2 дней. Бесплатно при заказе от 2 000 ₽.</p>
+                    </div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔄</div>
+                    <div>
+                        <h3>Возврат 14 дней</h3>
+                        <p>Не подошло? Вернём деньги без лишних вопросов.</p>
+                    </div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">🔒</div>
+                    <div>
+                        <h3>Безопасная оплата</h3>
+                        <p>Карты, SberPay, СБП, Apple Pay, Google Pay.</p>
+                    </div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">📦</div>
+                    <div>
+                        <h3>Красивая упаковка</h3>
+                        <p>Каждый заказ упакован в фирменную подарочную коробку.</p>
+                    </div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">⭐</div>
+                    <div>
+                        <h3>Программа лояльности</h3>
+                        <p>Копите баллы с каждой покупки и обменивайте на скидки.</p>
+                    </div>
+                </div>
+                <div class="advantage-card">
+                    <div class="advantage-icon">💬</div>
+                    <div>
+                        <h3>Поддержка 24/7</h3>
+                        <p>Ответим на любой вопрос по заказу в чате или по email.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Доставка -->
+    <section class="section">
+        <h2 class="section-title">Доставка и оплата</h2>
+        <p class="section-subtitle">Несколько способов получить ваш заказ.</p>
+        <div class="delivery-grid">
+            <div class="delivery-card">
+                <div class="delivery-icon">📬</div>
+                <h3>Почта России</h3>
+                <p>Доставка в любой населённый пункт. Срок: 5–10 дней.</p>
+            </div>
+            <div class="delivery-card">
+                <div class="delivery-icon">🏃</div>
+                <h3>СДЭК / Boxberry</h3>
+                <p>Пункты выдачи по всей стране. Срок: 2–5 дней.</p>
+            </div>
+            <div class="delivery-card">
+                <div class="delivery-icon">🚗</div>
+                <h3>Курьер</h3>
+                <p>Доставка до двери в Москве и Санкт-Петербурге. 1–2 дня.</p>
+            </div>
+            <div class="delivery-card">
+                <div class="delivery-icon">⚡</div>
+                <h3>Электронная</h3>
+                <p>Подписки и сертификаты — моментально на email.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+        <h2>Подарите ребёнку целый мир книг! 📖</h2>
+        <p>Подписка, книга или сертификат — каждый заказ приближает ребёнка к новой увлекательной истории.</p>
+        <a href="#catalog" class="btn btn-primary">Перейти в каталог</a>
+    </div>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section">
+        <h2 class="section-title">Поддержка магазина</h2>
+        <p class="section-subtitle">По любым вопросам о заказах и сотрудничеству.</p>
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-card-icon">📦</div>
+                <h3>Заказы</h3>
+                <p>Статус доставки, чеки, подтверждения, проблемы с заказом.</p>
+                <a href="mailto:orders@chitkit.store">orders@chitkit.store</a>
+            </div>
+            <div class="support-card">
+                <div class="support-card-icon">🤝</div>
+                <h3>Продажи и опт</h3>
+                <p>Оптовые закупки, акции, сотрудничество с магазинами.</p>
+                <a href="mailto:sales@chitkit.store">sales@chitkit.store</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <div class="section-alt">
+        <section id="faq" class="section">
+            <h2 class="section-title">Частые вопросы</h2>
+            <p class="section-subtitle">Ответы на популярные вопросы о магазине.</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Как быстро придёт заказ?
+                    </button>
+                    <div class="faq-answer">Электронные товары (подписки, сертификаты) доставляются моментально на email. Физические товары: курьером в Москве и СПб — 1–2 дня, СДЭК/Boxberry — 2–5 дней, Почта России — 5–10 дней.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Можно ли вернуть товар?
+                    </button>
+                    <div class="faq-answer">Да, физические товары можно вернуть в течение 14 дней с момента получения, если они в оригинальной упаковке и без следов использования. Электронные подписки возвращаются, если вы не использовали сервис.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Какие способы оплаты доступны?
+                    </button>
+                    <div class="faq-answer">Принимаем банковские карты (Visa, Mastercard, МИР), SberPay, Систему быстрых платежей (СБП), Apple Pay и Google Pay. Все платежи защищены шифрованием.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Что такое книги с QR-кодами?
+                    </button>
+                    <div class="faq-answer">Это физические книги, внутри которых размещены QR-коды. Ребёнок сканирует код камерой телефона или планшета — и страница оживает: появляется анимация, озвучка и мини-игра. Нужна подписка ChitKit Kids.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Сколько действует подарочный сертификат?
+                    </button>
+                    <div class="faq-answer">Подарочный сертификат действует 12 месяцев с момента покупки. Его можно использовать для оплаты любых товаров в магазине ChitKit Store, включая подписки.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        Есть ли бесплатная доставка?
+                    </button>
+                    <div class="faq-answer">Да! Доставка бесплатна для заказов от 2 000 ₽. Для заказов ниже этой суммы стоимость доставки зависит от способа и рассчитывается при оформлении.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">ChitKit.store</div>
+                <p class="footer-desc">Официальный магазин ChitKit. Подписки, книги, мерч и подарочные сертификаты. Подарите ребёнку любовь к чтению!</p>
+            </div>
+            <div>
+                <h4>Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="#subscriptions">Подписки</a></li>
+                    <li><a href="#books">Книги</a></li>
+                    <li><a href="#merch">Мерч</a></li>
+                    <li><a href="#gifts">Сертификаты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Покупателям</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:orders@chitkit.store">Статус заказа</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="mailto:sales@chitkit.store">Оптовым клиентам</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Проект ChitKit</h4>
+                <ul class="footer-links">
+                    <li><a href="https://chitkit.ru/">chitkit.ru</a></li>
+                    <li><a href="https://chitkit.kids/">chitkit.kids</a></li>
+                    <li><a href="https://chitkit.ru/privacy.html">Конфиденциальность</a></li>
+                    <li><a href="https://chitkit.ru/terms.html">Соглашение</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2025–2026 ChitKit. Все права защищены.</span>
+            <div class="footer-legal">
+                <a href="https://chitkit.ru/privacy.html">Конфиденциальность</a>
+                <a href="https://chitkit.ru/terms.html">Условия</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
